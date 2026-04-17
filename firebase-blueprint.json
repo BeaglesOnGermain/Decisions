@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Decision": {
+      "title": "Decision",
+      "description": "A choice or dilemma that the user is analyzing.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The UID of the user who created the decision."
+        },
+        "query": {
+          "type": "string",
+          "description": "The decision question or topic."
+        },
+        "analysis": {
+          "type": "object",
+          "description": "The AI-generated analysis result.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["pros_cons", "comparison", "swot"],
+              "description": "The type of analysis performed."
+            },
+            "content": {
+              "type": "string",
+              "description": "Markdown content containing the analysis."
+            }
+          },
+          "required": ["type", "content"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the decision was created."
+        }
+      },
+      "required": ["uid", "query", "analysis", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/decisions/{decisionId}": {
+      "schema": "Decision",
+      "description": "Collection of all decisions made by users."
+    }
+  }
+}
